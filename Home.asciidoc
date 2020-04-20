@@ -25,6 +25,7 @@ GIT
     git merge upstream/master
 
 - Change "origin" of your GIT repository
+
     git remote rm origin
     git remote add origin git@gitlab.iac.spb.ru:toris/esov/source/esov-sso-test-system.git
     git config master.remote origin
@@ -46,6 +47,7 @@ GIT
     git push -u origin master
 
 - Configuration
+
     git config --global user.name "Erick Aytkulov"
     git config --global user.email e.aytkulov@gmail.com
     git config --list
