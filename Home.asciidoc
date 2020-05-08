@@ -72,3 +72,44 @@ MongoDB
 
 +++ </div></details> +++
 
++++ <details><summary> +++
+JPA
++++ </summary><div> +++
+
+public class Author
+public class Book 
+
+======= @OneToOne =======
+         //------- Author ----------
+@OneToOne(optional = false)
+@JoinColumn(name="book_id", unique = true, nullable = false, updatable = false)
+private Book book;
+         //------- Book ------------
+@OneToOne(optional = false, mappedBy="book")
+public Author author;
+
+         //======= @OneToMany ===========
+         //------- Author ----------
+@ManyToOne(fetch = FetchType.EAGER, cascade = {CascadeType.MERGE, CascadeType.PERSIST})
+@JoinColumn(name = "book_id", nullable = false)
+private Book book;
+         //------- Book ------------
+@OneToMany(fetch = FetchType.EAGER, mappedBy = "book")
+private Set<Author> users;
+
+         //======= @ManyToMany ===========
+         //------- Author ----------
+@ManyToMany
+@JoinTable(name="author_book",
+        joinColumns = @JoinColumn(name="author_id", referencedColumnName="id"),
+        inverseJoinColumns = @JoinColumn(name="book_id", referencedColumnName="id"))
+private Set<Book> books;        
+         //------- Book ------------
+@ManyToMany(fetch = FetchType.EAGER, mappedBy = "books")
+private Set<Author> users;
+
+         //======= @ ===========
+         //------- Author ----------
+
+         //------- Book ------------
++++ </div></details> +++
