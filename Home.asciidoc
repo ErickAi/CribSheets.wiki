@@ -79,7 +79,7 @@ JPA
 - public class Author
 - public class Book
 
-==== @OneToOne
+=== @OneToOne
 ====== -------- Author --------
     @OneToOne(optional = false)
     @JoinColumn(name="book_id", unique = true, nullable = false, updatable = false)
@@ -89,7 +89,7 @@ JPA
     @OneToOne(optional = false, mappedBy="book")
     public Author author;
 
-==== @OneToMany ===========
+=== @OneToMany
 ====== -------- Author --------
     @ManyToOne(fetch = FetchType.EAGER, cascade = {CascadeType.MERGE, CascadeType.PERSIST})
     @JoinColumn(name = "book_id", nullable = false)
@@ -99,7 +99,7 @@ JPA
     @OneToMany(fetch = FetchType.EAGER, mappedBy = "book")
     private Set<Author> users;
 
-==== @ManyToMany ===========
+=== @ManyToMany
 ====== -------- Author --------
     @ManyToMany
     @JoinTable(name="author_book",
@@ -111,7 +111,7 @@ JPA
     @ManyToMany(fetch = FetchType.EAGER, mappedBy = "books")
     private Set<Author> users;
 
-==== @ ===========
+==== @
 ====== -------- Author --------
 
 ====== -------- Book --------
