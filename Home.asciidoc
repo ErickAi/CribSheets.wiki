@@ -94,6 +94,7 @@ JPA
     @ManyToOne(fetch = FetchType.EAGER, cascade = {CascadeType.MERGE, CascadeType.PERSIST})
     @JoinColumn(name = "book_id", nullable = false)
     private Book book;
+
 ====== -------- Book --------
     @OneToMany(fetch = FetchType.EAGER, mappedBy = "book")
     private Set<Author> users;
@@ -104,7 +105,8 @@ JPA
     @JoinTable(name="author_book",
             joinColumns = @JoinColumn(name="author_id", referencedColumnName="id"),
             inverseJoinColumns = @JoinColumn(name="book_id", referencedColumnName="id"))
-    private Set<Book> books;        
+    private Set<Book> books;
+
 ====== -------- Book --------
     @ManyToMany(fetch = FetchType.EAGER, mappedBy = "books")
     private Set<Author> users;
