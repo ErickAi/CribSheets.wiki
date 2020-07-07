@@ -59,7 +59,7 @@ GIT
     man git-[параметр]
     git help config
 
-+++ <details><summary> +++
++++ </div></details> +++
 //endregion
 
 //region Docker
@@ -73,16 +73,16 @@ Docker
     docker run -it --name ngnx –p 8080:80 nginx:alpine
 
     docker exec -it ngnx /bin/sh
-
-    -d       --detach
-    -v       --volume        /host:/container
-    -p       --publish       host:container
-    -e       --env
-    -i       --interactive
-    -t       --tty
-    --rm
-    --name
-
+----
+        -d       --detach
+        -v       --volume        /host:/container
+        -p       --publish       host:container
+        -e       --env
+        -i       --interactive
+        -t       --tty
+        --rm
+        --name
+----
 +++ </div></details> +++
 //endregion
 
