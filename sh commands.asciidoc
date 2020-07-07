@@ -135,13 +135,3 @@ sudo su -
 
 +++ </div></details> +++
 //endregion
-
-//region template
-+++ <details><summary> +++
-template
-+++ </summary><div> +++
-
-- text
-
-+++ </div></details> +++
-//endregion

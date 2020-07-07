@@ -1,0 +1,186 @@
+//region General
++++ <details><summary> +++
+General
++++ </summary><div> +++
+
+    docker version
+    docker login
+    docker login localhost:8080
+    docker logout
+    docker logout localhost:8080
+
+    docker ps
+    docker ps -a
+    docker container ls --all
+    docker inspect [containerTag]
+    docker inspect --format '{{ .NetworkSettings.IPAddress }}' $(docker ps -q)
+    docker events [containerTag]
+    docker port [containerTag]
+    docker top [containerTag]
+    docker stats [containerTag]
+    docker diff [containerTag]
+    docker rm [containerTag]
+
++++ </div></details> +++
+//endregion
+
+//region Images
++++ <details><summary> +++
+Images
++++ </summary><div> +++
+
+    docker pull nginx
+    docker pull eon01/nginx localhost:5000/myadmin/nginx
+    docker push eon01/nginx
+    docker push eon01/nginx localhost:5000/myadmin/nginx
+
+    docker images
+    docker image ls
+    docker build .
+    docker build github.com/creack/docker-firefox
+    docker build - < Dockerfile
+    docker build - < context.tar.gz
+    docker build -t eon/[name] .
+    docker build -f myOtherDockerfile .
+    curl example.com/remote/Dockerfile | docker build -f - .
+    docker tag [existedTag] [user]/[existedTag]
+    docker rmi [imageIdOrTag]
+    docker commit [imageTag]
+    docker push [imageTag]
+
++++ </div></details> +++
+//endregion
+
+//region Containers
++++ <details><summary> +++
+Containers
++++ </summary><div> +++
+
+    docker create -t -i [imageTag] --name [containerTag]
+    docker run -i -t --name [containerTag] -d [imageTag]
+    docker run -it maven:3-jdk-8-alpine /bin/bash
+    docker run -it jcp /bin/bash
+    docker run --rm [imageTag]
+    docker rename [containerTag] [new-tag]
+    docker rm [containerTag]
+    docker update --cpu-shares 512 -m 300M [containerTag]
+
+    docker start [containerTag]
+    docker stop [containerTag]
+    docker restart [containerTag]
+    docker pause [containerTag]
+    docker unpause [containerTag]
+    docker wait [containerTag]
+    docker kill [containerTag]
+    docker kill -s HUP [containerTag]
+    docker attach [containerTag]
+    docker logs [containerTag]
+
++++ </div></details> +++
+//endregion
+
+//region Clear
++++ <details><summary> +++
+Clear
++++ </summary><div> +++
+
+    Удаление работающего контейнера
+    docker rm [containerTag]
+    Удаление контейнера и его тома (volume)
+    docker rm -v [containerTag]
+    Удаление всех контейнеров со статусом exited
+    docker rm $(docker ps -a -f status=exited -q)
+    Удаление всех остановленных контейнеров
+    docker container prune
+    docker rm `docker ps -a -q`
+    Удаление контейнеров, остановленных более суток назад
+    docker container prune --filter "until=24h"
+    Удаление неиспользуемых (dangling) образов
+    docker image prune
+    docker rmi $(docker images -f dangling=true -q)
+    Удаление неиспользуемых (dangling) образов даже с тегами
+    docker image prune -a
+    Удаление всех образов
+    docker rmi $(docker images -a -q)
+    Удаление всех образов без тегов
+    docker rmi -f $(docker images | grep "^<none>" | awk "{print $3}")
+    Остановка и удаление всех контейнеров
+    docker stop $(docker ps -a -q) && docker rm $(docker ps -a -q)
+    Удаление неиспользуемых (dangling) томов
+    docker volume prune
+    docker volume rm $(docker volume ls -f dangling=true -q)
+
+    Удаление неиспользуемых (dangling) томов по фильтру
+    docker volume prune --filter "label!=keep"
+    docker --help
+    docker container --help
+    docker container ls --help
+    docker run --help
+
++++ </div></details> +++
+//endregion
+
+//region Network
++++ <details><summary> +++
+Network
++++ </summary><div> +++
+
+    docker network create -d overlay MyOverlayNetwork
+    docker network create -d bridge MyBridgeNetwork
+    docker network create -d overlay \
+    --subnet=192.168.0.0/16 \
+    --subnet=192.170.0.0/16 \
+    --gateway=192.168.0.100 \
+    --gateway=192.170.0.100 \
+    --ip-range=192.168.1.0/24 \
+    --aux-address="my-router=192.168.1.5" --aux-address="my-switch=192.168.1.6" \
+    --aux-address="my-printer=192.170.1.5" --aux-address="my-nas=192.170.1.6" \
+    MyOverlayNetwork
+
+    Удаление сети
+    docker network rm MyOverlayNetwork
+    Список сетей
+    docker network ls
+    Получение информации о сети
+    docker network inspect MyOverlayNetwork
+    Подключение работающего контейнера к сети
+    docker network connect MyOverlayNetwork [name]
+    Подключение контейнера к сети при его запуске
+    docker run -it -d --network=MyOverlayNetwork [name]
+    Отключение контейнера от сети
+    docker network disconnect MyOverlayNetwork [name]
+
+    Удаление неиспользуемых сетей
+    docker network prune
+    Удаление всех неиспользуемых объектов
+    docker system prune
+    По умолчанию для Docker 17.06.1+ тома не удаляются. Чтобы удалились и они тоже:
+    docker system prune --volumes
+
++++ </div></details> +++
+//endregion
+
+//region Services
++++ <details><summary> +++
+Services
++++ </summary><div> +++
+
+    docker service ls
+    Список узлов
+    docker node ls
+    Создание сервиса
+    docker service create --name vote -p 8080:80 instavote/vote
+    Список заданий Swarm
+    docker service ps
+    Масштабирование сервиса
+    docker service scale vote=3
+
+    Обновление сервиса
+    docker service update --image instavote/vote:movies vote
+    docker service update --force --update-parallelism 1 --update-delay 30s [name]
+    docker service update --update-parallelism 5--update-delay 2s --image instavote/vote:indent vote
+    docker service update --limit-cpu 2 [name]
+    docker service update --replicas=5 [name]
+
++++ </div></details> +++
+//endregion

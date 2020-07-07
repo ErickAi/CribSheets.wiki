@@ -1,3 +1,4 @@
+//region IntelliJ IDEA
 +++ <details><summary> +++
 IntelliJ IDEA
 +++ </summary><div> +++
@@ -8,17 +9,18 @@ IntelliJ IDEA
     edit configuration -> templates -> Configurations available in Services -> + -> select needed
 
 +++ </div></details> +++
+//endregion
 
+//region GIT
 +++ <details><summary> +++
 GIT
 +++ </summary><div> +++
 
-- Commit message prefixes
-    add: upd: fix: refactor: codestyle: cleanup:
+- Commit message prefixes add: upd: fix: refactor: codestyle: cleanup:
 
 - Sync a fork with the upstream repository
 
-    git remote add upstream https://github.com/ORIGINAL_OWNER/ORIGINAL_REPOSITORY.git	
+    git remote add upstream https://github.com/ORIGINAL_OWNER/ORIGINAL_REPOSITORY.git
     git remote -v
     git fetch upstream
     git checkout master
@@ -31,8 +33,8 @@ GIT
     git config master.remote origin
     git config master.merge refs/heads/master
 
- - New git project
-    
+- New git project
+
     git init
     git config --global user.name "Erick Aytkulov"        <!-- конфигурация гита -->
     git config --global user.email "email@email.mail"     <!-- конфигурация гита -->
@@ -57,8 +59,34 @@ GIT
     man git-[параметр]
     git help config
 
-+++ </div></details> +++
++++ <details><summary> +++
+//endregion
 
+//region Docker
++++ <details><summary> +++
+Docker
++++ </summary><div> +++
+
+    docker system prune -f
+    docker run -d --name pg11 -e POSTGRES_DB=testdb -e POSTGRES_USER=user -e POSTGRES_PASSWORD=password -p 5432:5432 postgres:11
+    docker run -d --name monga -p 127.0.0.1:27017:27017 mongo
+    docker run -it --name ngnx –p 8080:80 nginx:alpine
+
+    docker exec -it ngnx /bin/sh
+
+    -d       --detach
+    -v       --volume        /host:/container
+    -p       --publish       host:container
+    -e       --env
+    -i       --interactive
+    -t       --tty
+    --rm
+    --name
+
++++ </div></details> +++
+//endregion
+
+//region MongoDB
 +++ <details><summary> +++
 MongoDB
 +++ </summary><div> +++
@@ -70,49 +98,15 @@ MongoDB
     On Windows <install directory>/bin/mongod.cfg
     On macOS /usr/local/etc/mongod.conf
 
-+++ </div></details> +++
-
 +++ <details><summary> +++
-JPA
+//endregion
+
+//region template
++++ <details><summary> +++
+template
 +++ </summary><div> +++
 
-- public class Author
-- public class Book
+- text
 
-=== @OneToOne
-====== -------- Author --------
-    @OneToOne(optional = false)
-    @JoinColumn(name="book_id", unique = true, nullable = false, updatable = false)
-    private Book book;
-
-====== -------- Book --------
-    @OneToOne(optional = false, mappedBy="book")
-    public Author author;
-
-=== @OneToMany
-====== -------- Author --------
-    @ManyToOne(fetch = FetchType.EAGER, cascade = {CascadeType.MERGE, CascadeType.PERSIST})
-    @JoinColumn(name = "book_id", nullable = false)
-    private Book book;
-
-====== -------- Book --------
-    @OneToMany(fetch = FetchType.EAGER, mappedBy = "book")
-    private Set<Author> users;
-
-=== @ManyToMany
-====== -------- Author --------
-    @ManyToMany
-    @JoinTable(name="author_book",
-            joinColumns = @JoinColumn(name="author_id", referencedColumnName="id"),
-            inverseJoinColumns = @JoinColumn(name="book_id", referencedColumnName="id"))
-    private Set<Book> books;
-
-====== -------- Book --------
-    @ManyToMany(fetch = FetchType.EAGER, mappedBy = "books")
-    private Set<Author> users;
-
-==== @
-====== -------- Author --------
-
-====== -------- Book --------
 +++ </div></details> +++
+//endregion
