@@ -59,7 +59,7 @@ GIT
     man git-[параметр]
     git help config
 
-+++ <details><summary> +++
++++ </div></details> +++
 //endregion
 
 //region Docker
