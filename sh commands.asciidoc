@@ -13,20 +13,10 @@ Useful
 Navigation
 +++ </summary><div> +++
 
-    whereis sh
     bin/sh
     clear
-    reset
-    tree
     pwd
-    cd
-    mkdir
-    rmdir
     ls
-    cat {file}
-    less {file}
-    tail {file}
-    head -n10 {file} вывести в STDOUT содержимое файла
     --color	Вывод имен файлов в цвете, в зависимости от их типа.
     -R	Рекурсивный список файлов.
     -a	Вывод всех файлов, включая скрытые.
@@ -41,14 +31,16 @@ Navigation
     ls -l
     ls -a --color
 
-    ls usr -R
-    ls tmp -R
     find . -print > logfile.txt
     find . -print |tee logfile.txt
     find . -print |tee -a logfile.txt
 
-    pwd, cd, ls, mkdir и rmdir
+    просмотр содержимого
+    cat {file}
+    (head tail more less) https://2buntu.com/articles/1491/viewing-text-files-on-linux-cat-head-tail-more-and-less/
 
+    mkdir
+    rmdir
     cp /path/filname /path/filename
     rm /path/filname
 
