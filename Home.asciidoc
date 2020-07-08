@@ -101,16 +101,6 @@ MongoDB
     On Windows <install directory>/bin/mongod.cfg
     On macOS /usr/local/etc/mongod.conf
 
-+++ <details><summary> +++
-//endregion
-
-//region template
-+++ <details><summary> +++
-template
-+++ </summary><div> +++
-
-- text
-
 +++ </div></details> +++
 //endregion
 
@@ -125,6 +115,16 @@ Nginx
 
     docker run -d --name ngnx –p 8080:80 -v d:\docker-mounts\nginx\conf:/etc/nginx/conf nginx:alpine --rm
     docker exec -it ngnx /bin/sh
+
++++ </div></details> +++
+//endregion
+
+//region template
++++ <details><summary> +++
+template
++++ </summary><div> +++
+
+- text
 
 +++ </div></details> +++
 //endregion
