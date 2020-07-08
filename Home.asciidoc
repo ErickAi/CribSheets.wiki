@@ -75,6 +75,7 @@ Docker
     docker run -d --name ngnx –p 8080:80 -v d:\docker-mounts\nginx:/ nginx:alpine --rm
 
     docker exec -it ngnx /bin/sh
+    docker logs -f ngnx
 
 ----
         -d       --detach
@@ -86,6 +87,7 @@ Docker
         --rm
         --name
 ----
+
 +++ </div></details> +++
 //endregion
 
@@ -113,8 +115,11 @@ Nginx
 - default html page: /usr/share/nginx/html
 - default conf files: /etc/nginx/conf.d/default.conf /etc/nginx/conf.d/examplessl.conf
 
-    docker run -d --name ngnx –p 8080:80 -v d:\docker-mounts\nginx\conf:/etc/nginx/conf nginx:alpine --rm
+    docker run -d --name ngnx –p 8080:80 -v d:\docker-mounts\nginx\nginx.conf:/etc/nginx/nginx.conf nginx:alpine
     docker exec -it ngnx /bin/sh
+    docker logs -f ngnx
+
+    access to http://localhost:8080 from containers: http://host.docker.internal:8080
 
 +++ </div></details> +++
 //endregion
