@@ -1,3 +1,29 @@
+//region Relational DB
++++ <details><summary> +++
+Relational DB
++++ </summary><div> +++
+-----
+    @Configuration
+    @Slf4j
+    @RequiredArgsConstructor
+    public class H2serverConfig {
+
+        @Bean(initMethod = "start", destroyMethod = "stop")
+        public Server h2Server() throws SQLException {
+            log.info("Start H2 TCP server");
+            return Server.createTcpServer("-tcp", "-tcpAllowOthers", "-tcpPort", "7072");
+        }
+
+        @Bean(initMethod = "start", destroyMethod = "stop")
+        public Server h2WebServer() throws SQLException {
+            log.info("Start H2 WEB server");
+            return Server.createWebServer("-web", "-webAllowOthers", "-webPort", "8082");
+        }
+    }
+-----
++++ </div></details> +++
+//endregion
+
 //region JPA
 +++ <details><summary> +++
 JPA
@@ -26,7 +52,7 @@ JPA
     @OneToMany(fetch = FetchType.EAGER, mappedBy = "book")
     private Set<Author> users;
 
-=== @ManyToMany
+=== ManyToMany
 ====== -------- Author --------
     @ManyToMany
     @JoinTable(name="author_book",
@@ -38,9 +64,6 @@ JPA
     @ManyToMany(fetch = FetchType.EAGER, mappedBy = "books")
     private Set<Author> users;
 
-==== @
-====== -------- Author --------
++++ </div></details> +++
 
-====== -------- Book --------
-+++ <details><summary> +++
 //endregion
