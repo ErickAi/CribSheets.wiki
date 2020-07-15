@@ -1,0 +1,31 @@
+//region Tests
++++ <details><summary> +++
+Tests
++++ </summary><div> +++
+
+    ИНИЦИАЛИЗАЦИЯ ОГРАНИЧЕННОГО КОНТЕКСТА
+    @SpringBootTest(classes = {AutowiredRequired.class, OtherNeededClass.class})
+    @ContextConfiguration(classes = {LocalizationProperties.class, InteractionServiceImpl.class},
+                initializers = ConfigFileApplicationContextInitializer.class)
+    @Import(AuthorDaoImpl.class)
+    @JdbcTest   @DataJpaTest  @DataMongoTest
+    @ComponentScan({"ru.otus.booklibrarymongodb.config", "ru.otus.booklibrarymongodb.repository"})
+    @EnableConfigurationProperties
+    @WebMvcTest(BookController.class)
+        @MockBean BookService bookService;
+        @Autowired private MockMvc mvc;
+    @PropertySource(value = "classpath:application.yml")
+    @TestInstance(TestInstance.Lifecycle.PER_METHOD)
+    @DisplayName(value = "some description")
+
+
++++ </div></details> +++
+//endregion
+
+//region template
++++ <details><summary> +++
+template
++++ </summary><div> +++
+
++++ </div></details> +++
+//endregion
