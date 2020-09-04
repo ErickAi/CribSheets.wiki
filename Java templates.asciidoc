@@ -64,6 +64,18 @@ JPA
     @ManyToMany(fetch = FetchType.EAGER, mappedBy = "books")
     private Set<Author> users;
 
+=== ManyToOne
+====== -------- Author --------
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "book_id", nullable = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
+    private Book book;
+
+====== -------- Book --------
+    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true, mappedBy = "book")
+    private Set<Author> comments;
+
+
 +++ </div></details> +++
 
 //endregion

@@ -1,6 +1,6 @@
-//region Tests
+//region SpringAnnotations
 +++ <details><summary> +++
-Tests
+SpringAnnotations
 +++ </summary><div> +++
 
     ИНИЦИАЛИЗАЦИЯ ОГРАНИЧЕННОГО КОНТЕКСТА
@@ -11,21 +11,37 @@ Tests
     @JdbcTest   @DataJpaTest  @DataMongoTest
     @ComponentScan({"ru.otus.booklibrarymongodb.config", "ru.otus.booklibrarymongodb.repository"})
     @EnableConfigurationProperties
-    @WebMvcTest(BookController.class)
-        @MockBean BookService bookService;
-        @Autowired private MockMvc mvc;
     @PropertySource(value = "classpath:application.yml")
     @TestInstance(TestInstance.Lifecycle.PER_METHOD)
     @DisplayName(value = "some description")
 
-
 +++ </div></details> +++
 //endregion
 
-//region template
+//region MockMvc
 +++ <details><summary> +++
-template
+MockMvc
 +++ </summary><div> +++
+
+@SpringBootTest @AutoConfigureMockMvc
+or
+@WebMvcTest(BookController.class)
+
+[source, java]
+----
+    @MockBean UserDetailsService userService;
+    @Autowired private MockMvc mvc;
+
+        mvc.perform(get("/userinfo")
+                .header("Authorization", "Bearer " + adminEsovToken)
+                .accept("application/json;charset=UTF-8"))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.login").value(ADMIN().getLogin()))
+                .andExpect(jsonPath("$.roles", hasSize(ESOV_ROLES().size())))
+                .andExpect(jsonPath("$.roles.[0]").value(Matchers.not(Matchers.containsString(ESOV().getClientId()))));
+----
 
 +++ </div></details> +++
 //endregion
