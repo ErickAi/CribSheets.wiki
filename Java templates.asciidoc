@@ -28,6 +28,31 @@ Relational DB
 +++ <details><summary> +++
 JPA
 +++ </summary><div> +++
+[source, java]
+----
+    public class User {
+    //...
+        @Enumerated(EnumType.STRING)
+        @CollectionTable(name = "user_role", joinColumns = @JoinColumn(name = "user_id"))
+        @Column(name = "role")
+        @ElementCollection(fetch = FetchType.EAGER)
+        private Set<Role> roles;
+    }
+    public enum Role implements GrantedAuthority {
+        ROLE_ADMIN,
+        ROLE_MODERATOR,
+        ROLE_USER;
+        @Override
+        public String getAuthority() { return name(); }
+    }
+----
++++ </div></details> +++
+//endregion
+
+//region @SomeToSome
++++ <details><summary> +++
+@SomeToSome
++++ </summary><div> +++
 
 - public class Author
 - public class Book
@@ -77,5 +102,4 @@ JPA
 
 
 +++ </div></details> +++
-
 //endregion
