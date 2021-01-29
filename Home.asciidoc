@@ -8,6 +8,10 @@ IntelliJ IDEA
 
     edit configuration -> templates -> Configurations available in Services -> + -> select needed
 
+- don't steal focus on compilation error:
+
+    Setting => Build, Executions, Deployment => Compiler => Automatically show first error in editor
+
 +++ </div></details> +++
 //endregion
 
