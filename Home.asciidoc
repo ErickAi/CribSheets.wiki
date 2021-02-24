@@ -129,6 +129,8 @@ Nginx
 +++ </div></details> +++
 //endregion
 
+https://github.com/vsch/idea-multimarkdown/wiki/Adding-GitHub-Wiki-to-IntelliJ-Project[add wiki to main project]
+
 //region template
 +++ <details><summary> +++
 template
