@@ -20,8 +20,10 @@ Relational DB
             return Server.createWebServer("-web", "-webAllowOthers", "-webPort", "6565");
         }
     }
+   # default db access: http://localhost:8080/h2-console/ *OVERRIDE TO*
+   # tcp connection jdbc:h2:tcp://localhost:5656/mem:testdb
+   # web connection http://localhost:6565
 -----
-default db access: http://localhost:8080/h2-console/
 +++ </div></details> +++
 //endregion
 
