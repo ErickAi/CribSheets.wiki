@@ -21,15 +21,13 @@ Relational DB
         }
     }
    # default db access: http://localhost:8080/h2-console/ *OVERRIDE TO*
-   # tcp connection jdbc:h2:tcp://localhost:5656/mem:testdb
-   # web connection http://localhost:6565
 spring:
   datasource:
     initialization-mode: always
     driverClassName: org.h2.Driver
-    url: jdbc:h2:mem:book-library
-    # tcp connection jdbc:h2:tcp://localhost:7072/mem:testdb
-    # web connection http://localhost:8082
+    url: jdbc:h2:mem:testdb
+    # tcp connection jdbc:h2:tcp://localhost:5656/mem:testdb
+    # web connection http://localhost:6565
     username: sa
     password:
 -----
