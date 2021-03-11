@@ -11,16 +11,17 @@ Relational DB
         @Bean(initMethod = "start", destroyMethod = "stop")
         public Server h2Server() throws SQLException {
             log.info("Start H2 TCP server");
-            return Server.createTcpServer("-tcp", "-tcpAllowOthers", "-tcpPort", "7072");
+            return Server.createTcpServer("-tcp", "-tcpAllowOthers", "-tcpPort", "5656");
         }
 
         @Bean(initMethod = "start", destroyMethod = "stop")
         public Server h2WebServer() throws SQLException {
             log.info("Start H2 WEB server");
-            return Server.createWebServer("-web", "-webAllowOthers", "-webPort", "8082");
+            return Server.createWebServer("-web", "-webAllowOthers", "-webPort", "6565");
         }
     }
 -----
+default db access: http://localhost:8080/h2-console/
 +++ </div></details> +++
 //endregion
 
