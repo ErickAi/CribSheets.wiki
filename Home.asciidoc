@@ -12,6 +12,13 @@ IntelliJ IDEA
 
     Setting => Build, Executions, Deployment => Compiler => Automatically show first error in editor
 
+- add .wiki to main project
+
+    create wiki
+    clone to subdirrectory **\path-to\.projects\example\example.wiki
+
+https://github.com/vsch/idea-multimarkdown/wiki/Adding-GitHub-Wiki-to-IntelliJ-Project[add wiki to main project]
+
 +++ </div></details> +++
 //endregion
 
@@ -65,7 +72,6 @@ GIT
 
 +++ </div></details> +++
 //endregion
-
 //region Docker
 +++ <details><summary> +++
 Docker
@@ -95,7 +101,6 @@ Docker
 
 +++ </div></details> +++
 //endregion
-
 //region MongoDB
 +++ <details><summary> +++
 MongoDB
@@ -110,7 +115,6 @@ MongoDB
 
 +++ </div></details> +++
 //endregion
-
 //region Nginx
 +++ <details><summary> +++
 Nginx
@@ -129,7 +133,6 @@ Nginx
 +++ </div></details> +++
 //endregion
 
-https://github.com/vsch/idea-multimarkdown/wiki/Adding-GitHub-Wiki-to-IntelliJ-Project[add wiki to main project]
 
 https://powerman.name/doc/asciidoc#anchor-2[ascidoc-cheatsheets]
 //region template
