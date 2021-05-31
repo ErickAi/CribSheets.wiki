@@ -81,6 +81,7 @@ Docker
 
     docker system prune -f
     docker run -d --name pg11testdb -e POSTGRES_DB=testdb -e POSTGRES_USER=user -e POSTGRES_PASSWORD=password -p 3432:5432 postgres:11
+    cd C:\.projects\.my\docker-postgresql-multiple-databases && docker-compose up
     docker run -d --name monga -p 27017:27017 mongo
     docker run -d --name ngnx –p 8080:80 -v d:\docker-mounts\nginx:/ nginx:alpine --rm
 
