@@ -4,6 +4,9 @@ IntelliJ IDEA
 +++ </summary><div> +++
 
 - @formatter:off
+
+- assign datasource: menu -> "view" -> Tool Windows -> Persistence
+
 - show run config into ide services:
 
     edit configuration -> templates -> Configurations available in Services -> + -> select needed
