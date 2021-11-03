@@ -3,7 +3,7 @@
 IntelliJ IDEA
 +++ </summary><div> +++
 
-- @formatter:off
+- //@formatter:off
 
 - assign datasource: menu -> "view" -> Tool Windows -> Persistence
 
